@@ -113,43 +113,80 @@
         to_copymode: to_copymode {
             compatible = "zmk,behavior-macro";
             #binding-cells = <0>;
-            bindings = <&kp LC(T) &kp LEFT_BRACKET>;
+            bindings = <&kp LANG2 &kp LC(T) &kp LEFT_BRACKET>;
             label = "TO_COPYMODE";
         };
 
         paste: paste {
             compatible = "zmk,behavior-macro";
             #binding-cells = <0>;
-            bindings = <&kp LC(T) &kp EQUAL>;
+            bindings = <&kp LANG2 &kp LC(T) &kp EQUAL>;
             label = "PASTE";
         };
 
         create_term: create_term {
             compatible = "zmk,behavior-macro";
             #binding-cells = <0>;
-            bindings = <&kp LC(T) &kp C>;
+            bindings = <&kp LANG2 &kp LC(T) &kp C>;
             label = "CREATE_TERM";
         };
 
         kill_pane: kill_pane {
             compatible = "zmk,behavior-macro";
             #binding-cells = <0>;
-            bindings = <&kp LC(T) &kp X>;
+            bindings = <&kp LANG2 &kp LC(T) &kp X>;
             label = "KILL_PANE";
         };
 
         next_term: next_term {
             compatible = "zmk,behavior-macro";
             #binding-cells = <0>;
-            bindings = <&kp LC(T) &kp N>;
+            bindings = <&kp LANG2 &kp LC(T) &kp N>;
             label = "NEXT_TERM";
         };
 
         prev_term: prev_term {
             compatible = "zmk,behavior-macro";
             #binding-cells = <0>;
-            bindings = <&kp LC(T) &kp P>;
+            bindings = <&kp LANG2 &kp LC(T) &kp P>;
             label = "PREV_TERM";
+        };
+
+        // FUNCTION の Z・X・C・V と左の親指（SCROLL のキー）: prefix C-t のあとに w・D・C・g b・o を送る（2026-12-21）
+        // 頭の英数（LANG2）は、かなの入力中でも C-t のあとの字が IME に取られないようにするため（上の6つも同じ）
+        ct_w: ct_w {
+            compatible = "zmk,behavior-macro";
+            #binding-cells = <0>;
+            bindings = <&kp LANG2 &kp LC(T) &kp W>;
+            label = "CT_W";
+        };
+
+        ct_shift_d: ct_shift_d {
+            compatible = "zmk,behavior-macro";
+            #binding-cells = <0>;
+            bindings = <&kp LANG2 &kp LC(T) &kp LS(D)>;
+            label = "CT_SHIFT_D";
+        };
+
+        ct_shift_c: ct_shift_c {
+            compatible = "zmk,behavior-macro";
+            #binding-cells = <0>;
+            bindings = <&kp LANG2 &kp LC(T) &kp LS(C)>;
+            label = "CT_SHIFT_C";
+        };
+
+        ct_g_b: ct_g_b {
+            compatible = "zmk,behavior-macro";
+            #binding-cells = <0>;
+            bindings = <&kp LANG2 &kp LC(T) &kp G &kp B>;
+            label = "CT_G_B";
+        };
+
+        ct_o: ct_o {
+            compatible = "zmk,behavior-macro";
+            #binding-cells = <0>;
+            bindings = <&kp LANG2 &kp LC(T) &kp O>;
+            label = "CT_O";
         };
     };
 
@@ -191,8 +228,8 @@
             bindings = <
 &kp LS(N1)      &kp LS(N2)      &kp LS(N3)        &kp LS(N4)      &kp LS(N5)                                             &kp RS(NUMBER_6)  &kp RS(NUMBER_7)  &kp RS(N8)        &kp RS(N9)         &kp RS(N0)
 &kp COLON       &kp TILDE       &kp PLUS          &kp UNDERSCORE  &kp PIPE           &trans               &trans         &kp BACKSLASH     &kp MINUS         &kp EQUAL         &kp GRAVE          &kp SEMICOLON
-&kp LEFT_SHIFT  &kp LEFT_SHIFT  &kp LEFT_COMMAND  &trans          &kp DOUBLE_QUOTES  &kp EXCLAMATION      &kp MINUS      &kp SINGLE_QUOTE  &kp RIGHT_SHIFT   &kp LEFT_BRACKET  &kp RIGHT_BRACKET  &kp RIGHT_SHIFT
-&trans          &mkp LCLK       &mkp RCLK         &trans          &kp SPACE          &kp SPACE            &kp BACKSPACE  &kp BACKSPACE                                                            &trans
+&ct_w           &ct_shift_d     &ct_shift_c       &ct_g_b         &kp DOUBLE_QUOTES  &kp EXCLAMATION      &kp MINUS      &kp SINGLE_QUOTE  &kp RIGHT_SHIFT   &kp LEFT_BRACKET  &kp RIGHT_BRACKET  &kp RIGHT_SHIFT
+&trans          &mkp LCLK       &mkp RCLK         &ct_o           &kp SPACE          &kp SPACE            &kp BACKSPACE  &kp BACKSPACE                                                            &trans
             >;
         };
 
