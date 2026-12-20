@@ -113,42 +113,42 @@
         to_copymode: to_copymode {
             compatible = "zmk,behavior-macro";
             #binding-cells = <0>;
-            bindings = <&kp LC(G) &kp LEFT_BRACKET>;
+            bindings = <&kp LC(T) &kp LEFT_BRACKET>;
             label = "TO_COPYMODE";
         };
 
         paste: paste {
             compatible = "zmk,behavior-macro";
             #binding-cells = <0>;
-            bindings = <&kp LC(G) &kp EQUAL>;
+            bindings = <&kp LC(T) &kp EQUAL>;
             label = "PASTE";
         };
 
         create_term: create_term {
             compatible = "zmk,behavior-macro";
             #binding-cells = <0>;
-            bindings = <&kp LC(G) &kp C>;
+            bindings = <&kp LC(T) &kp C>;
             label = "CREATE_TERM";
         };
 
         kill_pane: kill_pane {
             compatible = "zmk,behavior-macro";
             #binding-cells = <0>;
-            bindings = <&kp LC(G) &kp X>;
+            bindings = <&kp LC(T) &kp X>;
             label = "KILL_PANE";
         };
 
         next_term: next_term {
             compatible = "zmk,behavior-macro";
             #binding-cells = <0>;
-            bindings = <&kp LC(G) &kp N>;
+            bindings = <&kp LC(T) &kp N>;
             label = "NEXT_TERM";
         };
 
         prev_term: prev_term {
             compatible = "zmk,behavior-macro";
             #binding-cells = <0>;
-            bindings = <&kp LC(G) &kp P>;
+            bindings = <&kp LC(T) &kp P>;
             label = "PREV_TERM";
         };
     };
